@@ -1,0 +1,11 @@
+{
+  "name": "Umami",
+  "description": "Privacy-focused web analytics that runs in your own AWS account. Your visitors' data never leaves it.",
+  "slug": "umami",
+  "homepage_url": "https://umami.is",
+  "documentation_url": "https://github.com/airisorg/tofu-oss-umami/blob/main/TOFU.md",
+  "github_url": "https://github.com/airisorg/tofu-oss-umami",
+  "post_install_markdown": "## Umami is running\n\nOpen Umami and sign in as **admin**. The password was generated in your AWS account: open AWS Secrets Manager and read the secret `<install id>/admin_password`.\n\nTo limit who can reach the sign-in page, change **Allowed IP ranges** in this install's settings.",
+  "copyright_markdown": "Umami is © Umami Software, Inc., licensed under the MIT licence.",
+  "footer_markdown": "[Source](https://github.com/airisorg/tofu-oss-umami) | [License](https://github.com/airisorg/tofu-oss-umami/blob/main/LICENSE) | [Umami docs](https://umami.is/docs)"
+}

@@ -1,0 +1,18 @@
+# Umami's PostgreSQL database on RDS, with the password the setup stack generated.
+name              = "database"
+type              = "terraform_module"
+terraform_version = "1.11.4"
+deploy_timeout    = "45m"
+max_auto_retries  = 2
+
+[public_repo]
+repo      = "airisorg/tofu-oss-umami"
+directory = "deploy/nuon/terraform/database"
+branch    = "main"
+
+[vars]
+install_id             = "{{.nuon.install.id}}"
+region                 = "{{.nuon.install_stack.outputs.region}}"
+vpc_id                 = "{{.nuon.install_stack.outputs.vpc_id}}"
+db_password_secret_arn = "{{.nuon.install_stack.outputs.db_password_arn}}"
+db_instance_class      = "{{.nuon.install.inputs.db_instance_class}}"

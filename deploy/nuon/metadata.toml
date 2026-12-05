@@ -1,0 +1,20 @@
+# metadata
+version = "v1"
+
+display_name = "Umami"
+description  = "Privacy-focused web analytics, run in your own AWS account: the official Umami image on ECS Fargate behind an HTTPS load balancer, with its data in an RDS PostgreSQL database."
+readme       = """
+# Umami
+
+[Umami](https://umami.is) is open-source, privacy-focused web analytics (MIT licence). This install runs Umami's
+official image, unchanged, in your own AWS account:
+
+- one ECS Fargate task in private subnets, behind an Application Load Balancer with HTTPS;
+- an RDS PostgreSQL 16 database that only the Umami task can reach;
+- its own address, `https://umami.<install>.nuon.run`, with an ACM certificate.
+
+The database password, Umami's signing secret and the admin password are generated in your account at install and
+kept in your AWS Secrets Manager. Nobody outside your account sees them.
+
+Sign in as **admin** with the password in Secrets Manager under `<install id>/admin_password`.
+"""

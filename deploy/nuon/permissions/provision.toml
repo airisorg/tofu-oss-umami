@@ -1,0 +1,25 @@
+type                 = "provision"
+name                 = "{{.nuon.install.id}}-provision"
+display_name         = "Provision role"
+description          = "Builds Umami and the install's base parts: its DNS zones and image registry, the database, the load balancer and certificate, and the ECS service. It may change only parts named or tagged for this install, and it alone may create the app's permissions boundary, once."
+permissions_boundary = "./boundary.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-provision-pack-base"
+contents = "./pack-base.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-provision-pack-edge"
+contents = "./pack-edge.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-provision-pack-ecs"
+contents = "./pack-ecs.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-provision-pack-rds"
+contents = "./pack-rds.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-provision-create-app-boundary"
+contents = "./create-app-boundary.json"

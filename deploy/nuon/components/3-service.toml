@@ -1,0 +1,25 @@
+# Umami on ECS Fargate: the cluster, its logs, its start-up role and the service behind the load balancer.
+name              = "service"
+type              = "terraform_module"
+terraform_version = "1.11.4"
+deploy_timeout    = "45m"
+max_auto_retries  = 2
+dependencies      = ["img_umami", "database", "alb"]
+
+[public_repo]
+repo      = "airisorg/tofu-oss-umami"
+directory = "deploy/nuon/terraform/service"
+branch    = "main"
+
+[vars]
+install_id                   = "{{.nuon.install.id}}"
+region                       = "{{.nuon.install_stack.outputs.region}}"
+vpc_id                       = "{{.nuon.install_stack.outputs.vpc_id}}"
+image_repository             = "{{.nuon.components.img_umami.outputs.image.repository}}"
+image_tag                    = "{{.nuon.components.img_umami.outputs.image.tag}}"
+target_group_arn             = "{{.nuon.components.alb.outputs.target_group_arn}}"
+alb_security_group_id        = "{{.nuon.components.alb.outputs.security_group_id}}"
+db_clients_security_group_id = "{{.nuon.components.database.outputs.db_clients_security_group_id}}"
+database_url_secret_arn      = "{{.nuon.components.database.outputs.database_url_secret_arn}}"
+app_secret_arn               = "{{.nuon.install_stack.outputs.app_secret_arn}}"
+admin_password_arn           = "{{.nuon.install_stack.outputs.admin_password_arn}}"

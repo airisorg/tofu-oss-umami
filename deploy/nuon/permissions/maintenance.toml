@@ -1,0 +1,21 @@
+type                 = "maintenance"
+name                 = "{{.nuon.install.id}}-maintenance"
+display_name         = "Maintenance role"
+description          = "Ships the vendor's updates to Umami. It may change only parts named or tagged for this install. It cannot change the app's permissions boundary, so an update cannot widen what Umami's own role may do."
+permissions_boundary = "./boundary.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-maintenance-pack-base"
+contents = "./pack-base.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-maintenance-pack-edge"
+contents = "./pack-edge.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-maintenance-pack-ecs"
+contents = "./pack-ecs.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-maintenance-pack-rds"
+contents = "./pack-rds.json"

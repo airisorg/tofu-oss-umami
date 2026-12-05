@@ -1,0 +1,54 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TheInstallDatabase",
+      "Effect": "Allow",
+      "Action": "rds:*",
+      "Resource": [
+        "arn:aws:rds:*:*:db:umami-{{.nuon.install.id}}",
+        "arn:aws:rds:*:*:pg:umami-{{.nuon.install.id}}",
+        "arn:aws:rds:*:*:subgrp:umami-{{.nuon.install.id}}"
+      ]
+    },
+    {
+      "Sid": "DefaultOptionGroupAndBackupsOfTheDatabase",
+      "Effect": "Allow",
+      "Action": [
+        "rds:CreateDBInstance",
+        "rds:DeleteDBInstanceAutomatedBackup",
+        "rds:ModifyDBInstance"
+      ],
+      "Resource": [
+        "arn:aws:rds:*:*:og:default:*",
+        "arn:aws:rds:*:*:auto-backup:*"
+      ]
+    },
+    {
+      "Sid": "TheInstallAppSecrets",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:CreateSecret",
+        "secretsmanager:DeleteSecret",
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetResourcePolicy",
+        "secretsmanager:GetSecretValue",
+        "secretsmanager:ListSecretVersionIds",
+        "secretsmanager:PutSecretValue",
+        "secretsmanager:TagResource",
+        "secretsmanager:UntagResource",
+        "secretsmanager:UpdateSecret"
+      ],
+      "Resource": "arn:aws:secretsmanager:*:*:secret:{{.nuon.install.id}}/umami-*"
+    },
+    {
+      "Sid": "ReadTheGeneratedDatabasePassword",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:GetSecretValue"
+      ],
+      "Resource": "arn:aws:secretsmanager:*:*:secret:{{.nuon.install.id}}/db_password-*"
+    }
+  ]
+}

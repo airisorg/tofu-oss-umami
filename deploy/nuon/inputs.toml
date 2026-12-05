@@ -1,0 +1,30 @@
+# inputs
+[[group]]
+name         = "access"
+display_name = "Access"
+description  = "Who can reach Umami."
+
+[[input]]
+name         = "allowed_cidrs"
+display_name = "Allowed IP ranges"
+description  = "IPv4 ranges that may open Umami, separated by commas. 0.0.0.0/0 lets anyone reach the sign-in page."
+group        = "access"
+type         = "string"
+default      = "0.0.0.0/0"
+required     = false
+sensitive    = false
+
+[[group]]
+name         = "size"
+display_name = "Size"
+description  = "How large the database server is."
+
+[[input]]
+name         = "db_instance_class"
+display_name = "Database server size"
+description  = "An RDS instance class. db.t4g.micro suits a few sites; choose db.t4g.small or larger for more traffic."
+group        = "size"
+type         = "string"
+default      = "db.t4g.micro"
+required     = false
+sensitive    = false

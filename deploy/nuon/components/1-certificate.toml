@@ -1,0 +1,17 @@
+# The HTTPS certificate for umami.<install>.nuon.run, proved in the install's own public zone.
+name              = "certificate"
+type              = "terraform_module"
+terraform_version = "1.11.4"
+deploy_timeout    = "45m"
+max_auto_retries  = 2
+
+[public_repo]
+repo      = "airisorg/tofu-oss-umami"
+directory = "deploy/nuon/terraform/certificate"
+branch    = "main"
+
+[vars]
+install_id = "{{.nuon.install.id}}"
+region     = "{{.nuon.install_stack.outputs.region}}"
+zone_id    = "{{.nuon.install.sandbox.outputs.nuon_dns.public_domain.zone_id}}"
+zone_name  = "{{.nuon.install.sandbox.outputs.nuon_dns.public_domain.name}}"

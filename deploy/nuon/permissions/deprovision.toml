@@ -1,0 +1,25 @@
+type                 = "deprovision"
+name                 = "{{.nuon.install.id}}-deprovision"
+display_name         = "Deprovision role"
+description          = "Removes Umami and the install's base parts, all named or tagged for this install, and the app's permissions boundary last. Delete the setup stack afterwards to remove the installer's runner."
+permissions_boundary = "./boundary.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-deprovision-pack-base"
+contents = "./pack-base.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-deprovision-pack-edge"
+contents = "./pack-edge.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-deprovision-pack-ecs"
+contents = "./pack-ecs.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-deprovision-pack-rds"
+contents = "./pack-rds.json"
+
+[[policies]]
+name     = "{{.nuon.install.id}}-umami-deprovision-delete-app-boundary"
+contents = "./delete-app-boundary.json"

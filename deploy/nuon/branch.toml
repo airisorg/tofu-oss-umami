@@ -1,0 +1,16 @@
+# branch
+name = "main"
+
+[public_repo]
+repo      = "airisorg/tofu-oss-umami"
+directory = "deploy/nuon"
+branch    = "main"
+
+[run]
+mode  = "push"
+paths = ["deploy/nuon/**"]
+
+[[install_groups]]
+name    = "customers"
+order   = 1
+default = true

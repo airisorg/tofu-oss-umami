@@ -1,0 +1,9 @@
+# The official Umami image, unchanged. Nuon copies it into the install's own ECR repository, so the customer's
+# tasks never pull from GHCR. 3.5.1 is the image index sha256:3a7d6bc4a873db874c0674fd38cddb2507d416dc7beccacd19e2d196d02222a0
+# (amd64 and arm64), read 12-05.
+name = "img_umami"
+type = "container_image"
+
+[public]
+image_url = "ghcr.io/umami-software/umami"
+tag       = "3.5.1"

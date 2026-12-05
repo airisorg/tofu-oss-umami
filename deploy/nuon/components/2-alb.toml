@@ -1,0 +1,21 @@
+# The HTTPS load balancer and Umami's address record.
+name              = "alb"
+type              = "terraform_module"
+terraform_version = "1.11.4"
+deploy_timeout    = "30m"
+max_auto_retries  = 2
+dependencies      = ["certificate"]
+
+[public_repo]
+repo      = "airisorg/tofu-oss-umami"
+directory = "deploy/nuon/terraform/alb"
+branch    = "main"
+
+[vars]
+install_id      = "{{.nuon.install.id}}"
+region          = "{{.nuon.install_stack.outputs.region}}"
+vpc_id          = "{{.nuon.install_stack.outputs.vpc_id}}"
+zone_id         = "{{.nuon.install.sandbox.outputs.nuon_dns.public_domain.zone_id}}"
+domain_name     = "{{.nuon.components.certificate.outputs.domain_name}}"
+certificate_arn = "{{.nuon.components.certificate.outputs.arn}}"
+allowed_cidrs   = "{{.nuon.install.inputs.allowed_cidrs}}"
