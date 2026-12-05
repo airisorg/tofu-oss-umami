@@ -81,7 +81,7 @@
       ],
       "Resource": "arn:aws:iam::*:role/umami-{{.nuon.install.id}}-*",
       "Condition": {
-        "StringLike": {
+        "ArnLike": {
           "iam:PermissionsBoundary": "arn:aws:iam::*:policy/umami-{{.nuon.install.id}}-app-boundary"
         }
       }
