@@ -97,7 +97,7 @@ resource "aws_db_instance" "umami" {
 
 resource "aws_secretsmanager_secret" "database_url" {
   name                    = "${var.install_id}/umami-database-url"
-  description             = "Umami's database connection string. Made by the install; the Umami service reads it at start."
+  description             = "The Umami database connection string. Made by the install; the Umami service reads it at start."
   recovery_window_in_days = 0
 }
 

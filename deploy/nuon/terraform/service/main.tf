@@ -10,11 +10,14 @@ data "aws_caller_identity" "current" {}
 locals {
   name      = "umami-${var.install_id}"
   log_group = "/ecs/${local.name}"
+  # Built from the name, known before apply, as every ARN the plan shows for a role.
+  app_boundary_arn = "arn:${data.aws_partition.current.partition}:iam::${data.aws_caller_identity.current.account_id}:policy/${local.name}-app-boundary"
   arn       = "arn:${data.aws_partition.current.partition}"
   account   = data.aws_caller_identity.current.account_id
   secrets   = [var.database_url_secret_arn, var.app_secret_arn, var.admin_password_arn]
 
-  # What the task may do at start, and nothing else: pull its image, write its logs, read its three secrets.
+  # What the task may do at start, and nothing else: pull its image, write its logs, read its three secrets. Every ARN
+  # is built from names known before apply, so the plan the customer approves shows exactly what the role allows.
   task_statements = [
     {
       Sid      = "EcrLogin"
@@ -32,7 +35,7 @@ locals {
       Sid      = "WriteItsLogs"
       Effect   = "Allow"
       Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
-      Resource = "${aws_cloudwatch_log_group.umami.arn}:*"
+      Resource = "${local.arn}:logs:${var.region}:${local.account}:log-group:${local.log_group}:*"
     },
     {
       Sid      = "ReadItsSecrets"
@@ -100,14 +103,16 @@ resource "aws_cloudwatch_log_group" "umami" {
 # The ceiling for every role this app makes: the install's AWS roles may create a role only with this boundary.
 resource "aws_iam_policy" "app_boundary" {
   name        = "${local.name}-app-boundary"
-  description = "The most any role Umami's install makes may do."
+  description = "The most any role the Umami install makes may do."
   policy      = jsonencode({ Version = "2012-10-17", Statement = local.task_statements })
 }
 
 resource "aws_iam_role" "task_execution" {
+  depends_on = [aws_iam_policy.app_boundary]
+
   name                 = "${local.name}-task-exec"
-  description          = "Starts Umami's task: pulls its image, writes its logs and reads its secrets."
-  permissions_boundary = aws_iam_policy.app_boundary.arn
+  description          = "Starts the Umami task: pulls its image, writes its logs and reads its secrets."
+  permissions_boundary = local.app_boundary_arn
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -122,7 +127,7 @@ resource "aws_iam_role" "task_execution" {
 
 resource "aws_iam_role_policy" "task_execution" {
   name   = "start-umami"
-  role   = aws_iam_role.task_execution.id
+  role   = aws_iam_role.task_execution.name
   policy = jsonencode({ Version = "2012-10-17", Statement = local.task_statements })
 }
 
@@ -132,7 +137,7 @@ resource "aws_security_group" "service" {
   vpc_id      = var.vpc_id
 
   ingress {
-    description     = "Umami's port, from the load balancer"
+    description     = "Umami port 3000, from the load balancer"
     from_port       = 3000
     to_port         = 3000
     protocol        = "tcp"
